@@ -391,5 +391,26 @@
     "question": "where does the when and where come from",
     "expectFacts": ["desert perpetual", "edge of fate"],
     "forbid": ["final shape"]
+  },
+  {
+    "id": "checkpoint-handoff",
+    "trap": "pretending to hold a live checkpoint",
+    "question": "how do I get a shuro chi checkpoint?",
+    "expectFacts": ["d2checkpoint.com"],
+    "forbid": ["i can host"]
+  },
+  {
+    "id": "artifacts-current-sandbox",
+    "trap": "artifact perks confused with the artifact itself",
+    "question": "which artifacts are in the current sandbox?",
+    "expectFacts": ["npa repulsion regulator", "slayer baron"],
+    "forbid": ["no information"]
+  },
+  {
+    "id": "catalyst-routes",
+    "trap": "refusing a catalyst source entirely",
+    "question": "where do I get the monte carlo catalyst?",
+    "expectFacts": ["playlist|exotic contract|raid"],
+    "forbid": ["no catalyst data exists"]
   }
 ]

@@ -7,6 +7,8 @@ import { composeBuild } from "./build-composer.ts";
 import { queryExoticTrigger } from "./exotic-trigger.ts";
 import { queryStatFocus } from "./stat-focus.ts";
 import { queryWeaponConstraints } from "./weapon-constraints.ts";
+import { queryArtifacts } from "./artifacts.ts";
+import { queryCheckpoints } from "./checkpoints.ts";
 import playerNotes from "../data/player-notes.json" with { type: "json" };
 
 type Row = Record<string, unknown>;
@@ -883,6 +885,8 @@ export async function buildStructuredContext(
     queryAcquisition(context),
     queryExoticTrigger(context),
     queryWeaponConstraints(context),
+    queryArtifacts(context),
+    queryCheckpoints(context),
   ]);
 
   parts.push(queryPlayerNotes(context));

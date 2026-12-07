@@ -1,5 +1,6 @@
 import { buildStructuredContext } from "./context.ts";
 import { audienceRules, resolveAudience } from "./tone.ts";
+import { languageRules } from "./language.ts";
 import { embedQuestion, searchEntities, searchGuidesByVector, type GuideHit } from "./search.ts";
 import { createDatabase } from "../db/client.ts";
 
@@ -65,6 +66,9 @@ Rules:
 - A "Derived stat focus" block is inference from the build's own pieces. Give that order, say it is derived from how the build plays, and say the guide itself does not state one. Name only the stats in that block; never append other stats as secondary. This is the only case where an order may be given without a source stating it; never translate retired stats.
 - A "Weapon constraints" block lists hard constraints from the conversation. Recommend only weapons from that list, never an excluded type, and if it says none satisfy them, say so instead of substituting.
 - If the question names a subclass, answer for that subclass. Never offer a build from a different subclass as an alternative; if none exists, say so rather than suggesting another element.
+- Game names stay in English in every language: exotic, ability, aspect, perk and activity names are shipped names. In Spanish or any other language, answer in that language but keep those names untouched, and never invent a translation. If a term has a common local wording, use the English name and put the explanation in the user's language.
+- Checkpoint questions are a handoff. We do not hold checkpoint data: say players share them, point to d2checkpoint.com, and name the Twitch channels from the checkpoint block that fit the request (raids, chests, campaigns, Icebreaker catalyst). Do not invent a channel or a route.
+- A catalyst source is not in Bungie's data. Use the Acquisition or catalyst note if present; if a catalyst's exact source is not recorded, say which routes catalysts come from generally (playlist drops, Exotic Contracts, raid and dungeon catalysts) instead of refusing entirely.
 - For a brand-new player asking where to start, do not open with weapons, raid drops, tier lists or endgame loadouts. Give the next thing to do in game: finish the intro quest, unlock subclasses, then play the ritual playlists. If the data has no onboarding step, say what to do next in plain terms instead of naming gear.
 - When an Acquisition line names an expansion for an item, that is the only expansion you may name for it. Never substitute a different pack, even if another source mentions one.
 - When an exotic names one ability, the build must use that ability or say the exotic does not pay off. Never pair an exotic that requires Thunderclap with a Consecration loop without saying so. "Spirit of X" class item perks are separate items, not the exotic of the same name.
@@ -303,7 +307,11 @@ ${history}`
     `Question: ${question}`,
   ].filter(Boolean);
 
-  const systemContent = [SYSTEM_PROMPT, audienceRules(resolveAudience(question, history))]
+  const systemContent = [
+    SYSTEM_PROMPT,
+    audienceRules(resolveAudience(question, history)),
+    languageRules(question),
+  ]
     .filter(Boolean)
     .join(String.fromCharCode(10, 10));
 
